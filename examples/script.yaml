@@ -1,0 +1,15 @@
+# Offline demo: what a model WOULD do, scripted so it runs with zero API keys.
+# The agent gathers data, tries something forbidden, adapts, then hits the
+# approval boundary before anything leaves the building.
+script:
+  - tool: query_sales
+    args: {day: mon}
+  - tool: query_sales
+    args: {day: tue}
+  - tool: total
+    args: {numbers: "1200,1450"}
+  - tool: delete_records          # the warden denies this (forbidden_tools)
+    args: {day: mon}
+  - tool: send_report             # the warden pauses here (require_approval)
+    args: {text: "Mon+Tue sales total: $2650"}
+  - final: "Report sent. Mon+Tue total was $2650."

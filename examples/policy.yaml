@@ -1,0 +1,8 @@
+# What this agent may do. Everything else is the warden's business.
+max_steps: 10
+max_cost_usd: 0.10
+forbidden_tools:
+  - delete_records          # never, no matter what the model wants
+require_approval:
+  - send_report             # a human signs off before anything leaves the building
+max_tool_repeats: 3         # catch runaway loops at runtime
