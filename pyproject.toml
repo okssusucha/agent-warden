@@ -33,7 +33,7 @@ warden = "agent_warden.cli:main"
 dev = [
     "pytest>=8.0",
     "respx>=0.21",
-    "ruff>=0.5",
+    "ruff>=0.15.20",
 ]
 
 [build-system]
